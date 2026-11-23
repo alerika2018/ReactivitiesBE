@@ -10,9 +10,9 @@ namespace API.Controllers
         {
 
         [HttpGet]
-        public async Task<ActionResult<List<Activity>>> GetActivities()
+        public async Task<ActionResult<List<Activity>>> GetActivities(CancellationToken cancellationToken)
         {
-            return await Mediator.Send(new GetActivityList.Query());
+            return await Mediator.Send(new GetActivityList.Query(), cancellationToken);
         }
 
         [HttpGet("{id}")]
@@ -32,6 +32,13 @@ namespace API.Controllers
         {
             await Mediator.Send(new EditActivity.Command { Activity = activity });
 
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> DeleteActivity(string id)
+        {
+            await Mediator.Send(new DeleteActivity.Command { Id = id });
             return NoContent();
         }
     }
