@@ -12,8 +12,6 @@ type props = {
   edit: boolean;
   onOpenForm: (activityId?: string) => void;
   onCloseForm: () => void;
-  onFormSubmit: (activity: Activity) => void;
-  onDeleteActivity: (activityId: string) => void;
 };
 
 export default function Dashboard(props: props) {
@@ -25,8 +23,6 @@ export default function Dashboard(props: props) {
     edit,
     onOpenForm,
     onCloseForm,
-    onFormSubmit,
-    onDeleteActivity,
   } = props;
   return (
     <Grid container spacing={8}>
@@ -34,13 +30,14 @@ export default function Dashboard(props: props) {
         <ActivityList
           activities={activities}
           onSelectActivity={onSelectActivity}
-          onDeleteActivity={onDeleteActivity}
+          onCancel={onCancelSelectActivity}
+          selectedActivity={selectedActivity}
         />
       </Grid>
       <Grid size={5}>
         {selectedActivity && !edit && (
           <ActivityDetails
-            activity={selectedActivity}
+            selectedActivity={selectedActivity}
             onCancel={onCancelSelectActivity}
             onOpenForm={onOpenForm}
           />
@@ -49,7 +46,6 @@ export default function Dashboard(props: props) {
           <ActivityForm
             closeForm={onCloseForm}
             selectedActivity={selectedActivity}
-            onFormSubmit={onFormSubmit}
           />
         )}
       </Grid>

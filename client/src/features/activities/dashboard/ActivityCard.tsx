@@ -10,18 +10,21 @@ import {
 import DeleteIcon from "@mui/icons-material/Delete";
 import FindInPageIcon from "@mui/icons-material/FindInPage";
 import type { Activity } from "../../../lib/types";
+import { useActivities } from "../../../lib/hooks/useActivities";
 
 type CardProps = {
   activity: Activity;
   onSelect: (activityId: string) => void;
-  onDelete: (activityId: string) => void;
+  selectedActivity: Activity | undefined;
 };
 
 export default function ActivityCard({
   activity,
   onSelect,
-  onDelete,
+  selectedActivity,
 }: CardProps) {
+  const { deleteActivity } = useActivities();
+
   return (
     <Card
       sx={{
@@ -67,7 +70,13 @@ export default function ActivityCard({
             color="error"
             aria-label="Delete activity"
             title="Delete activity"
-            onClick={() => onDelete(activity.id)}
+            disabled={deleteActivity.isPending}
+            onClick={async () => {
+              await deleteActivity?.mutateAsync(activity.id);
+              if (selectedActivity?.id === activity.id) {
+                onSelect("");
+              }
+            }}
           >
             <DeleteIcon />
           </IconButton>
