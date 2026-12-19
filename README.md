@@ -119,4 +119,4 @@ From the `client` directory:
 
 ## Project Status
 
-This project is actively developed as a portfolio learning application. Current work focuses on a complete activity-management experience built with .NET and React, with opportunities to add authentication, validation, real-time updates, and automated testing.
+This project is actively developed as a portfolio application. Current work focuses on a complete activity-management experience built with .NET and React, with opportunities to add authentication, validation,and automated testing.
