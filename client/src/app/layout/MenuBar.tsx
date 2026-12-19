@@ -29,7 +29,7 @@ export default function MenuBar(props: Props) {
           <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
               <Group fontSize="large" />
-              <Typography variant="h4">Reactivities</Typography>
+              <Typography variant="h4">Things to do</Typography>
             </Box>
             <MenuList
               sx={{
